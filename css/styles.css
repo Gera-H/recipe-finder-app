@@ -1,0 +1,302 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+/* White Card */
+.container {
+    background: #fff;
+    border-radius: 16px;
+    padding: 40px 50px;
+    width: 100%;
+    max-width: 1300px;
+    min-height: 80vh;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+/* Header */
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 2.2rem;
+    color: #1a1a2e;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #666;
+    font-size: 1rem;
+}
+
+/* Search Section */
+.search-section {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.search-bar {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.search-bar input {
+    width: 400px;
+    padding: 12px 18px;
+    font-size: 0.95rem;
+    border: 2px solid #d0d0e0;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.search-bar input:focus {
+    border-color: #667eea;
+}
+
+.search-bar button {
+    padding: 12px 28px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.search-bar button:hover {
+    opacity: 0.9;
+}
+
+/* Error MSG */
+.error-msg {
+    color: #d32f2f;
+    font-size: 0.9rem;
+    min-height: 20px;
+}
+
+/* Results */
+.results-heading {
+    text-align: center;
+    font-size: 1.4rem;
+    color: #1a1a2e;
+    margin-bottom: 20px;
+}
+
+.loading {
+    text-align: center;
+    color: #667eea;
+    font-size: 1rem;
+    padding: 20px;
+}
+
+.no-results {
+    text-align: center;
+    color: #555;
+    font-size: 1rem;
+    padding: 20px;
+}
+
+/* Spinning wheel spinner */
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #e0e0e0;
+    border-top: 4px solid #667eea;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 10px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Results Grid */
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+/* Meal Cards */
+.meal-card {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-align: center;
+    padding-bottom: 16px;
+}
+
+.meal-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.meal-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.meal-card h3 {
+    font-size: 1.05rem;
+    color: #1a1a2e;
+    margin: 12px 12px 8px;
+}
+
+.meal-category {
+    display: inline-block;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #fff;
+    font-size: 0.8rem;
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+
+/* Details */
+.back-btn {
+    padding: 10px 20px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-bottom: 20px;
+    transition: opacity 0.2s;
+}
+
+.back-btn:hover {
+    opacity: 0.9;
+}
+
+.detail-title {
+    font-size: 1.8rem;
+    color: #1a1a2e;
+    margin-bottom: 10px;
+}
+
+.detail-meta {
+    margin-bottom: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+.detail-category {
+    display: inline-block;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #fff;
+    font-size: 0.85rem;
+    padding: 4px 14px;
+    border-radius: 20px;
+}
+
+.detail-area {
+    display: inline-block;
+    background: #9e9e9e;
+    color: #fff;
+    font-size: 0.85rem;
+    padding: 4px 14px;
+    border-radius: 20px;
+}
+
+/* Left, right organization for Details */
+.detail-top {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 30px;
+    align-items: flex-start;
+}
+
+.detail-img {
+    width: 45%;
+    max-height: 450px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.detail-right {
+    flex: 1;
+}
+
+.detail-right h3 {
+    font-size: 1.2rem;
+    color: #1a1a2e;
+    margin-bottom: 12px;
+    margin-top: 20px;
+}
+
+.detail-right h3:first-child {
+    margin-top: 0;
+}
+
+/* 2-column ingredient grid */
+.ingredients-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    width: 100%;
+}
+
+.ingredient-item {
+    padding: 12px 16px;
+    font-size: 0.9rem;
+    color: #333;
+    border-bottom: 1px solid #e8e8e8;
+    background: #fff;
+}
+
+.ingredient-item:nth-child(4n+1),
+.ingredient-item:nth-child(4n+2) {
+    background: #f5f5fa;
+}
+
+/* YouTube */
+
+.instructions {
+    color: #444;
+    line-height: 1.8;
+    margin-bottom: 24px;
+}
+
+.instructions p {
+    margin-bottom: 16px;
+}
+
+.youtube-link {
+    display: inline-block;
+    background: #d32f2f;
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    transition: background 0.2s;
+}
+
+.youtube-link:hover {
+    background: #b71c1c;
+}

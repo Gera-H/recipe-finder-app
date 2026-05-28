@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+	    <meta charset="UTF-8">
+	    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	    <title>Recipe Finder</title>
+	    <link rel="stylesheet" href="css/styles.css">
+	</head>
+	<body>
+	    <div class="container">
+		<header class="header">
+		    <h1>🍽️ Recipe Finder</h1>
+		    <p class="subtitle">Search for delicious recipes from all around the world :D</p>
+		</header>
+
+		<div class="search-section">
+		    <div class="search-bar">
+			<input 
+			    type="text" 
+			    id="searchInput" 
+			    placeholder="Enter a meal name (e.g., Chicken, Pasta, Arrabiata)"
+			>
+			<button id="searchBtn">Search</button>
+		    </div>
+		    <p id="errorMsg" class="error-msg"></p>
+		</div>
+
+		<section id="resultsSection">
+		    <h2 class="results-heading">Search Results</h2>
+		    <div id="loadingIndicator" class="loading" style="display: none;">
+			<div class="spinner"></div>
+			<p>Searching... Please wait ( ˘▽˘)っ♨</p>
+		    </div>
+		    <div id="resultsGrid" class="results-grid"></div>
+		    <p id="noResults" class="no-results" style="display: none;">Sorry, no recipes were found. Please try a different search item.</p>
+		</section>
+
+		<section id="detailSection" style="display: none;">
+		</section>
+	    </div>
+
+	    <script src="js/app.js"></script>
+	</body>
+</html>

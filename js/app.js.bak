@@ -1,0 +1,173 @@
+// DOM Elements
+const searchInput = document.getElementById('searchInput');
+const searchBtn = document.getElementById('searchBtn');
+const errorMsg = document.getElementById('errorMsg');
+const loadingIndicator = document.getElementById('loadingIndicator');
+const resultsGrid = document.getElementById('resultsGrid');
+const noResults = document.getElementById('noResults');
+const resultsSection = document.getElementById('resultsSection');
+const detailSection = document.getElementById('detailSection');
+
+let lastResults = [];
+
+// Event Listeners
+
+searchBtn.addEventListener('click', handleSearch);
+searchInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') {
+        handleSearch();
+    }
+});
+
+// Search
+async function handleSearch() {
+    const query = searchInput.value.trim();
+    if (!query) {
+        errorMsg.textContent = 'Please enter a different search item.';
+        return;
+    }
+    errorMsg.textContent = '';
+    loadingIndicator.style.display = 'block';
+    resultsGrid.innerHTML = '';
+    noResults.style.display = 'none';
+    try {
+        const meals = await searchMeals(query);
+        if (!meals) {
+            noResults.style.display = 'block';
+            lastResults = [];
+        } else {
+            lastResults = meals;
+            displayResults(meals);
+        }
+    } catch (error) {
+        console.error('Error fetching meals:', error);
+        noResults.textContent = 'Sorry, something went wrong. Please try again.';
+        noResults.style.display = 'block';
+    } finally {
+        loadingIndicator.style.display = 'none';
+    }
+}
+
+// API Calls
+
+async function searchMeals(query) {
+    const response = await fetch(
+        `https://www.themealdb.com/api/json/v1/1/search.php?s=${encodeURIComponent(query)}`
+    );
+    const data = await response.json();
+    return data.meals; // Array of meals or null
+}
+
+async function lookupMeal(mealId) {
+    const response = await fetch(
+        `https://www.themealdb.com/api/json/v1/1/lookup.php?i=${mealId}`
+    );
+    const data = await response.json();
+    return data.meals ? data.meals[0] : null;
+}
+
+// Display Search Results
+function displayResults(meals) {
+    resultsGrid.innerHTML = '';
+
+    meals.forEach(function (meal) {
+        const card = document.createElement('div');
+        card.className = 'meal-card';
+
+        const img = document.createElement('img');
+        img.src = meal.strMealThumb;
+        img.alt = meal.strMeal;
+
+        const name = document.createElement('h3');
+        name.textContent = meal.strMeal;
+
+        const category = document.createElement('span');
+        category.className = 'meal-category';
+        category.textContent = meal.strCategory;
+
+        card.appendChild(img);
+        card.appendChild(name);
+        card.appendChild(category);
+
+        card.addEventListener('click', function () {
+            showDetail(meal.idMeal);
+        });
+
+        resultsGrid.appendChild(card);
+    });
+}
+
+// Detail View
+async function showDetail(mealId) {
+    resultsSection.style.display = 'none';
+    detailSection.style.display = 'block';
+    detailSection.innerHTML = '<div class="loading"><div class="spinner"></div><p>Loading recipe details... Please wait :D</p></div>';
+    try {
+        const meal = await lookupMeal(mealId);
+
+        if (!meal) {
+            detailSection.innerHTML = '<p>Sorry, your recipe was not found :(</p>';
+            return;
+        }
+        const ingredients = getIngredients(meal);
+        let youtubeLink = '';
+        if (meal.strYoutube) {
+            youtubeLink = `
+                <a href="${meal.strYoutube}" target="_blank" class="youtube-link">
+                    → Watch on YouTube
+                </a>
+            `;
+        }
+
+        detailSection.innerHTML = `
+            <button id="backBtn" class="back-btn">← Back to Results</button>
+            <div class="detail-content">
+                <img src="${meal.strMealThumb}" alt="${meal.strMeal}" class="detail-img">
+                <h2 class="detail-title">${meal.strMeal}</h2>
+                <p class="detail-meta">
+                    <span class="detail-category">${meal.strCategory}</span>
+                    <span class="detail-area">${meal.strArea}</span>
+                </p>
+                ${youtubeLink}
+                <h3>Ingredients</h3>
+                <ul class="ingredients-list">
+                    ${ingredients.map(function (ing) {
+                        return `<li>${ing.measure} ${ing.ingredient}</li>`;
+                    }).join('')}
+                </ul>
+                <h3>Instructions</h3>
+                <p class="instructions">${meal.strInstructions}</p>
+            </div>
+        `;
+
+        document.getElementById('backBtn').addEventListener('click', goBackToResults);
+    } catch (error) {
+        console.error('Error fetching meal details:', error);
+        detailSection.innerHTML = '<p>Sorry, something went wrong. Please try again.</p>';
+    }
+}
+
+// Ingredients
+function getIngredients(meal) {
+    const ingredients = [];
+    for (let i = 1; i <= 20; i++) {
+        const ingredient = meal['strIngredient' + i];
+        const measure = meal['strMeasure' + i];
+        if (ingredient && ingredient.trim()) {
+            ingredients.push({
+                ingredient: ingredient.trim(),
+                measure: measure ? measure.trim() : ''
+            });
+        }
+    }
+
+    return ingredients;
+}
+
+// Return
+function goBackToResults() {
+    detailSection.style.display = 'none';
+    detailSection.innerHTML = '';
+    resultsSection.style.display = 'block';
+    // Results are still in the DOM, so nothing else needed
+}
