@@ -6,6 +6,7 @@ based on their preferences. Built with a modern frontend stack and deployed usin
 Docker and Nginx on Google Cloud Run for reliable, scalable hosting.
 
 ## 🗂️ Project Structure
+```
 recipe-finder-app/
 │
 ├── css/                  # Stylesheets
@@ -14,7 +15,7 @@ recipe-finder-app/
 ├── Dockerfile            # Container configuration
 ├── nginx.conf            # Web server configuration
 └── README.md             # Project documentation
-
+```
 ## 🌐 Live Demo
 [Click here to view the live site](https://recipe-finder-939280509143.us-central1.run.app)
 
