@@ -8,7 +8,6 @@ Docker and Nginx on Google Cloud Run for reliable, scalable hosting.
 ## 🗂️ Project Structure
 ```
 recipe-finder-app/
-│
 ├── css/                  # Stylesheets
 ├── js/                   # JavaScript files
 ├── index.html            # Main entry point
